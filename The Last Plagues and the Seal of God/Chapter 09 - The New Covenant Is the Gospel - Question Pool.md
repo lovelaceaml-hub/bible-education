@@ -55,7 +55,7 @@ Lk 16:16 "The Law and the Prophets were proclaimed until ______________. Since t
 > **Answer:** John
 > **Verse:** Lk 16:16 "The Law and the Prophets were proclaimed until John. Since that time, the good news of the kingdom of God is being preached, and everyone is forcing his way into it."
 > **Page:** 41
-> **Pick one:** Same verse or answer as Q5. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q5 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -67,7 +67,7 @@ Give the reference: "The Law and the Prophets were proclaimed until John. Since 
 > **Answer:** Lk 16:16
 > **Verse:** Lk 16:16 (as above)
 > **Page:** 41
-> **Pick one:** Same verse or answer as Q4. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q4 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -387,7 +387,7 @@ D. The Passover
 > **Answer:** C. Sunday service
 > **Book:** "Whatever was not practiced by Jesus is a different gospel. Jesus kept the Sabbath day, and therefore Sunday service is a different gospel. Since Jesus celebrated the Feast of Tabernacles, Thanksgiving Day made by man is a different gospel. Jesus kept the Passover, so Christmas (Dec. 25) is a different gospel."
 > **Page:** 44
-> **Pick one:** Same verse or answer as Q30. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q30 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -404,7 +404,7 @@ D. New Year's Day
 > **Answer:** C. Thanksgiving Day
 > **Book:** "Whatever was not practiced by Jesus is a different gospel. Jesus kept the Sabbath day, and therefore Sunday service is a different gospel. Since Jesus celebrated the Feast of Tabernacles, Thanksgiving Day made by man is a different gospel. Jesus kept the Passover, so Christmas (Dec. 25) is a different gospel."
 > **Page:** 44
-> **Pick one:** Same verse or answer as Q29. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q29 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

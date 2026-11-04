@@ -25,6 +25,6 @@ python3 -m unittest discover -s tests && python3 scripts/check_pools.py
 
 The first part tests the checker. The second checks every question pool: labels,
 `Keep` boxes, A–D options, answers, page numbers inside the chapter's range,
-question numbering, the header's question count, and the 586/587 B.C. rule.
+question numbering, the header's question count, and that one pool never shows both 586 and 587 B.C. (it can't check a test mixing chapters).
 It checks format only. It cannot check wording against the book, so quotes still
 have to be checked against the searchable PDF before printing.

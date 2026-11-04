@@ -198,7 +198,7 @@ According to 2 Kings 25:10, the whole Babylonian army rebuilt the walls around J
 > **Answer:** Jeremiah 25:11 (Jer 25:11–14)
 > **Verse:** Jer 25:11 (as quoted)
 > **Page:** 20
-> **Pick one:** Same verse or answer as Q16. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q16 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -210,7 +210,7 @@ Jer 25:11 "This whole country will become a desolate wasteland, and these nation
 > **Answer:** seventy
 > **Verse:** Jer 25:11 (as above)
 > **Page:** 20
-> **Pick one:** Same verse or answer as Q15. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q15 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -303,7 +303,7 @@ According to the book, the people who believed the word of false prophets like H
 > **Answer:** Isaiah 9:16
 > **Verse:** Isa 9:16 (as quoted)
 > **Page:** 21
-> **Pick one:** Same verse or answer as Q24. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q24 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -315,7 +315,7 @@ Isa 9:16 "Those who guide this people ______________ them, and those who are gui
 > **Answer:** mislead
 > **Verse:** Isa 9:16 (as above)
 > **Page:** 21
-> **Pick one:** Same verse or answer as Q23. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q23 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

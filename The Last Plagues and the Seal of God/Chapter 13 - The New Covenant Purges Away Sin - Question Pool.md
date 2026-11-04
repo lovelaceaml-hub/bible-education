@@ -272,7 +272,7 @@ Ro 3:31 "Do we, then, ______________ the law by this faith? Not at all! Rather, 
 > **Answer:** nullify
 > **Verse:** Ro 3:31 (as above)
 > **Page:** 61
-> **Pick one:** Same verse or answer as Q22. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q22 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -284,7 +284,7 @@ Which reference does the book quote for: "Do we, then, nullify the law by this f
 > **Answer:** Romans 3:31
 > **Verse:** Ro 3:31 (as above)
 > **Page:** 61
-> **Pick one:** Same verse or answer as Q21. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q21 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

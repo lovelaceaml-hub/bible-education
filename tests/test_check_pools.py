@@ -72,10 +72,46 @@ class CheckPoolTests(unittest.TestCase):
         self.assertTrue(any("Keep" in e for e in errors))
 
     def test_both_dates(self):
-        t = GOOD.replace("B. two\n> **Page", "B. two (586 B.C.)\n> **Page").replace(
-            "False. Because.", "False. 587 B.C.")
+        t = GOOD.replace("> **Answer:** False. Because.",
+                         "> **Answer:** False. Because.\n> **Book:** \"In 587 B.C. ...\"").replace(
+            "> **Answer:** B. two", "> **Answer:** B. two\n> **Verse:** around 586 BC")
         errors, _ = run(t)
-        self.assertTrue(any("586" in e for e in errors))
+        self.assertEqual(len(errors), 1)
+        self.assertIn("586", errors[0])
+
+    def test_one_date_with_note_is_fine(self):
+        t = GOOD.replace("> **Page:** 11", "> **Page:** 11\n> **Book:** \"In 587 B.C.\"\n> **Note:** ch 1 says 586 B.C.")
+        errors, _ = run(t)
+        self.assertEqual(errors, [])
+
+    def test_letter_only_answer(self):
+        errors, _ = run(GOOD.replace("B. two\n> **Page", "B.\n> **Page"))
+        self.assertTrue(any("only a letter" in e for e in errors))
+
+    def test_answer_with_extra_text_passes(self):
+        errors, _ = run(GOOD.replace("B. two\n> **Page", "B. two (see p. 11)\n> **Page"))
+        self.assertEqual(errors, [])
+
+    def test_backwards_range(self):
+        errors, _ = run(GOOD.replace("**Page:** 10–12", "**Page:** 12–10"))
+        self.assertTrue(any("outside" in e for e in errors))
+
+    def test_page_list_and_single_page_header(self):
+        t = GOOD.replace("Book pages 10–12", "Book page 11").replace("**Page:** 10–12", "**Page:** 11, 11")
+        errors, _ = run(t)
+        self.assertEqual(errors, [])
+
+    def test_bad_options_and_types(self):
+        t = GOOD.replace("D. four\n", "").replace("True or false", "Essay")
+        errors, _ = run(t)
+        self.assertTrue(any("expected A–D" in e for e in errors))
+        self.assertTrue(any("unknown question type" in e for e in errors))
+
+    def test_true_false_form_and_missing_lines(self):
+        t = GOOD.replace("False. Because.", "Maybe.").replace("> **Page:** 11\n", "")
+        errors, _ = run(t)
+        self.assertTrue(any("True or False" in e for e in errors))
+        self.assertTrue(any("missing Page" in e for e in errors))
 
     def test_numbering_gap(self):
         errors, _ = run(GOOD.replace("### 2.", "### 3."))

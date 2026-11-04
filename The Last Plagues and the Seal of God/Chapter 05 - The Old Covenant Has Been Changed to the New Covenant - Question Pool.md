@@ -377,7 +377,7 @@ Heb 8:13 "By calling this covenant 'new,' he has made the first one ____________
 > **Answer:** obsolete
 > **Verse:** Heb 8:13 (as above)
 > **Page:** 28
-> **Pick one:** Same verse or answer as Q30. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q30 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -389,7 +389,7 @@ Heb 8:13 "By calling this covenant 'new,' he has made the first one ____________
 > **Answer:** Heb 8:13
 > **Verse:** Heb 8:13 (as above)
 > **Page:** 28
-> **Pick one:** Same verse or answer as Q29. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q29 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

@@ -114,7 +114,7 @@ D. Abraham
 > **Answer:** C. Melchizedek
 > **Book:** "The priesthood of the new covenant is the order of Melchizedek (Ps 110:4; Heb 7:14–21)."
 > **Page:** 33
-> **Pick one:** Same verse or answer as Q9. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q9 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -126,7 +126,7 @@ According to the table, the priesthood of the old covenant is the order of Melch
 > **Answer:** False
 > **Book:** "The priesthood of the old covenant is the order of Aaron (Heb 7:11–13)."
 > **Page:** 33
-> **Pick one:** Same verse or answer as Q8. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q8 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

@@ -17,7 +17,7 @@ D. Abraham
 > **Answer:** B. Melchizedek
 > **Verse:** Ps 110:4 "The LORD has sworn and will not change his mind: 'You are a priest forever, in the order of Melchizedek.'"
 > **Page:** 34
-> **Pick one:** Same verse or answer as Q2 and Q3. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q2 and Q3 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -29,7 +29,7 @@ Ps 110:4 "The LORD has sworn and will not change his mind: 'You are a priest ___
 > **Answer:** forever
 > **Verse:** Ps 110:4 (as above)
 > **Page:** 34
-> **Pick one:** Same verse or answer as Q1 and Q3. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q1 and Q3 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -41,7 +41,7 @@ Give the reference: "The LORD has sworn and will not change his mind: 'You are a
 > **Answer:** Ps 110:4
 > **Verse:** Ps 110:4 (as above)
 > **Page:** 34
-> **Pick one:** Same verse or answer as Q1 and Q2. Keeping more than one gives the answer away.
+> **Pick one:** Overlaps with Q1 and Q2 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 

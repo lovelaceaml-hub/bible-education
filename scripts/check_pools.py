@@ -9,7 +9,8 @@ Checks each pool against the spec in CLAUDE.md:
 - question numbers run 1, 2, 3 ... with no gaps
 - the header's "N candidate questions" matches the real count
 - every page cited sits inside the header's page range
-- a pool never mixes 586 B.C. and 587 B.C. in its answers
+- a pool's Answer/Book/Verse lines never mix 586 B.C. and 587 B.C.
+  (this can't see a test built from several chapters: ch 1-2 print 586, ch 3 prints 587)
 
 Run: python3 scripts/check_pools.py   (exit code 1 if anything fails)
 """
@@ -29,6 +30,8 @@ def pages_in(text):
     for a, b in re.findall(r"(\d+)(?:\s*[–-]\s*(\d+))?", text):
         out.append(int(a))
         if b:
+            if int(b) < int(a):
+                out.append(-1)  # backwards range, reported as out of range
             out.append(int(b))
     return out
 
@@ -81,8 +84,11 @@ def check_pool(path):
             elif ans:
                 letter = ans.group(1)[0]
                 opt = re.search(rf"(?m)^{letter}\. (.+)$", block)
-                ans_txt = ans.group(1)[3:].strip()
-                if opt and ans_txt and not opt.group(1).strip().startswith(ans_txt[:20]):
+                ans_txt = ans.group(1)[2:].strip()
+                opt_txt = opt.group(1).strip() if opt else ""
+                if not ans_txt:
+                    errors.append(f"{where}: answer gives only a letter, add the option text")
+                elif opt and not (ans_txt.startswith(opt_txt[:20]) or opt_txt.startswith(ans_txt[:20])):
                     errors.append(f"{where}: answer text does not match option {letter}")
         if qtype == "True or false" and ans and not re.match(r"(True|False)\b", ans.group(1)):
             errors.append(f"{where}: true/false answer must start with True or False")
@@ -91,9 +97,13 @@ def check_pool(path):
     if declared is not None and declared != count:
         errors.append(f"header says {declared} candidate questions, file has {count}")
 
-    answers = " ".join(re.findall(r"(?m)^> \*\*Answer:\*\* (.+)$", text))
-    if "586 B.C." in answers and "587 B.C." in answers:
-        errors.append("answers use both 586 B.C. and 587 B.C. (CLAUDE.md: never both in one test)")
+    # Answer, Book and Verse lines are what students see in the key.
+    # Note and Pick-one lines may name the other date on purpose, so skip them.
+    shown = " ".join(re.findall(r"(?m)^> \*\*(?:Answer|Book|Verse):\*\* (.+)$", text))
+    has586 = re.search(r"\b586\s*B\.?\s?C\b", shown)
+    has587 = re.search(r"\b587\s*B\.?\s?C\b", shown)
+    if has586 and has587:
+        errors.append("answer key uses both 586 B.C. and 587 B.C. (CLAUDE.md: never both in one test)")
     return errors, count
 
 
