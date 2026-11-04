@@ -169,6 +169,7 @@ Lk 22:15 "I have ______________ ______________ to eat this Passover with you bef
 > **Answer:** eagerly desired
 > **Verse:** Lk 22:15 "I have eagerly desired to eat this Passover with you before I suffer."
 > **Page:** 38
+> **Pick one:** Same verse or answer as Q14. Keeping more than one gives the answer away.
 
 ---
 
@@ -180,6 +181,7 @@ Give the reference: "I have eagerly desired to eat this Passover with you before
 > **Answer:** Lk 22:15
 > **Verse:** Lk 22:15 (as above)
 > **Page:** 38
+> **Pick one:** Same verse or answer as Q13. Keeping more than one gives the answer away.
 
 ---
 
@@ -272,6 +274,7 @@ Lk 22:20 "...This cup is the new ______________ in my blood, which is poured out
 > **Answer:** covenant
 > **Verse:** Lk 22:19–20 "...This is my body given for you; do this in remembrance of me." ... "This cup is the new covenant in my blood, which is poured out for you."
 > **Page:** 38
+> **Pick one:** Same verse or answer as Q22. Keeping more than one gives the answer away.
 
 ---
 
@@ -283,6 +286,7 @@ Give the reference: "This cup is the new covenant in my blood, which is poured o
 > **Answer:** Lk 22:20
 > **Verse:** Lk 22:20 (as above)
 > **Page:** 38
+> **Pick one:** Same verse or answer as Q21. Keeping more than one gives the answer away.
 
 ---
 

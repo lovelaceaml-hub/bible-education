@@ -142,6 +142,7 @@ Mt 28:20 "...teaching them to ______________ everything I have commanded you."
 > **Answer:** obey
 > **Verse:** Mt 28:20 (as above)
 > **Page:** 48
+> **Pick one:** Same verse or answer as Q12. Keeping more than one gives the answer away.
 
 ---
 
@@ -153,6 +154,7 @@ Mt 28:20 "...teaching them to ______________ everything I have commanded you."
 > **Answer:** Matthew 28:20
 > **Verse:** Mt 28:20 (as above)
 > **Page:** 48
+> **Pick one:** Same verse or answer as Q11. Keeping more than one gives the answer away.
 
 ---
 

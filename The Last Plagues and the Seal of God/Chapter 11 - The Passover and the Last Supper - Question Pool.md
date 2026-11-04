@@ -304,6 +304,7 @@ Mk 14:12 "On the first day of the Feast of Unleavened Bread, when it was customa
 > **Answer:** Passover lamb
 > **Verse:** Mk 14:12 (as above)
 > **Page:** 51–52
+> **Pick one:** Same verse or answer as Q24. Keeping more than one gives the answer away.
 
 ---
 
@@ -315,6 +316,7 @@ Mk 14:12 "On the first day of the Feast of Unleavened Bread, when it was customa
 > **Answer:** Mark 14:12
 > **Verse:** Mk 14:12 (as in Q23)
 > **Page:** 51–52
+> **Pick one:** Same verse or answer as Q23. Keeping more than one gives the answer away.
 
 ---
 
