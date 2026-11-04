@@ -131,6 +131,7 @@ Eze 43:2 "...and I saw the glory of the God of Israel coming from the __________
 > **Answer:** east
 > **Verse:** Eze 43:2-4 (as above)
 > **Page:** 65
+> **Pick one:** Overlaps with Q12 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
@@ -158,6 +159,7 @@ Eze 43:4 "The glory of the LORD entered the temple through the gate facing _____
 > **Answer:** east
 > **Verse:** Eze 43:2-4 (as above)
 > **Page:** 65
+> **Pick one:** Overlaps with Q10 (same verse, quote or answer). Keeping more than one gives the answer away.
 
 ---
 
