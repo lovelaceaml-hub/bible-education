@@ -29,9 +29,8 @@ each shown with its book and chapter:
 | Closing card: "the gospel [lightning] the light of life will come from the east, Korea . . ." | same book, ch. 16, p. 116 |
 
 They sit in Sections 1 and 2 and on the closing card. Section 4 and the conclusion stay as the
-lesson has them, with no added verse. The wording was read from the library's text files, which
-are machine-read from the scanned books, so compare these four with the searchable PDFs before
-publishing.
+lesson has them, with no added verse. All four were compared word for word with the searchable PDFs
+of the books on 2026-11-11.
 
 To change any wording, edit the `CUES` list near the top of `from_the_east.py`.
 
