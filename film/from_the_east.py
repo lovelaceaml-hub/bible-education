@@ -32,12 +32,31 @@ LAND_PNG = os.path.join(HERE, "assets", "map", "land_8192.png")
 OUT = os.path.join(HERE, "out")
 
 FPS = 30
-DUR = 166.0
+FILM = 194.0   # length of the film, seconds
+DUR = 166.0    # length of the lesson's own story inside it (see story() below)
 
 # Scene boundaries in seconds. The score has a 2 s pickup and then 4 s bars,
 # so every boundary below falls on a bar line.
 T_WINDS, T_QUESTION, T_REV7, T_SIGN, T_EAGLE, T_WATER, T_KOREA, T_END, T_CARD = (
     0.0, 10.0, 26.0, 46.0, 70.0, 86.0, 106.0, 130.0, 158.0)
+
+CARD_T = 182.0   # film time at which the closing card begins
+
+
+def story(t):
+    """Film time -> story time.
+
+    The picture follows the lesson. Three passages from the truth books are let in beside it:
+    Eze 43:2 with the Greek of Rev 7:2, Mt 24:27, and a closing line. While each one is on
+    screen the story slows to a stop and then picks up again, so nothing jumps.
+    """
+    return (t - 12.0 * ss(31.5, 49.5, t) - 12.0 * ss(75.9, 93.9, t) - 4.0 * ss(184.0, 190.0, t))
+
+
+def fwd(ts):
+    """Story time -> film time."""
+    return float(np.interp(ts, _TS, _TT))
+
 
 PLACES = {  # latitude, longitude
     "bethlehem": (31.70, 35.20),
@@ -115,6 +134,10 @@ def resize(a, w, h):
     if a.ndim == 2:
         return np.asarray(Image.fromarray(a.astype(np.float32), "F").resize((w, h), Image.BILINEAR))
     return np.stack([resize(a[..., k], w, h) for k in range(a.shape[2])], axis=-1)
+
+
+_TT = np.linspace(0.0, FILM, 19401)
+_TS = story(_TT)
 
 
 class Noise:
@@ -385,62 +408,74 @@ CUES = [
                        "about the place where Jesus comes again?"], None),
     (26.6, 32.6, "v", ["Then I saw another angel coming up from the *east*,",
                        "having the seal of the living God."], "Rev 7:2"),
-    (33.0, 40.0, "v", ["“Do not harm the land or the sea or the trees",
+    # from the truth books: The Mystery of God and the Spring of the Water of Life, ch. 33, p. 212
+    (33.0, 37.6, "v", ["and I saw the glory of the God of Israel coming from the *east*."], "Eze 43:2"),
+    # The Last Plagues and the Seal of God, ch. 15, p. 68
+    (38.0, 44.6, "s", ["In the original Greek text written by the Apostle John, it is written:",
+                       "\u201c... ascending from the *rising of the sun*.\u201d"],
+     "The Last Plagues and the Seal of God, ch. 15"),
+    (45.0, 52.0, "v", ["\u201cDo not harm the land or the sea or the trees",
                        "until we put a seal on the foreheads",
-                       "of the servants of our God.”"], "Rev 7:3"),
-    (40.4, 45.6, "s", ["Before the final disaster, God seals His people.",
+                       "of the servants of our God.\u201d"], "Rev 7:3"),
+    (52.4, 57.6, "s", ["Before the final disaster, God seals His people.",
                        "This final work of salvation begins from the *east*."], None),
-    (46.4, 49.4, "s", ["Before the sealing work starts, there is a clear sign."], None),
-    (49.8, 57.0, "v", ["The *sun* turned black like sackcloth made of goat hair,",
+    (58.4, 61.4, "s", ["Before the sealing work starts, there is a clear sign."], None),
+    (61.8, 69.0, "v", ["The *sun* turned black like sackcloth made of goat hair,",
                        "the whole *moon* turned blood red,",
                        "and the *stars* in the sky fell to earth . . ."], "Rev 6:12-13"),
-    (57.4, 63.2, "v", ["‘the *sun* will be darkened, and the *moon* will not give its light;",
-                       "the *stars* will fall from the sky . . .’"], "Mt 24:29"),
-    (63.6, 66.6, "s", ["Who comes when this sign appears?",
+    (69.4, 75.2, "v", ["\u2018the *sun* will be darkened, and the *moon* will not give its light;",
+                       "the *stars* will fall from the sky . . .\u2019"], "Mt 24:29"),
+    (75.6, 78.6, "s", ["Who comes when this sign appears?",
                        "The Son of Man, Jesus, at His second coming."], "Mt 24:30"),
-    (66.9, 69.7, "s", ["The sealing work is carried out",
+    # The Mystery of God and the Spring of the Water of Life, ch. 16, pp. 115-117
+    (79.0, 85.4, "v", ["For as lightning that comes from the *east* is visible even in the west,",
+                       "so will be the coming of the Son of Man."], "Mt 24:27"),
+    (85.8, 90.4, "s", ["\u201cThis verse testifies that the truth is to come",
+                       "from the *east* in the last days.\u201d"],
+     "The Mystery of God and the Spring of the Water of Life, ch. 16"),
+    (90.9, 93.7, "s", ["The sealing work is carried out",
                        "by the *Second Coming Jesus*."], None),
-    (70.6, 77.6, "v", ["From the *east* I summon a bird of prey [an eagle, NET];",
-                       "from a far-off land, *a man* to fulfill my purpose."], "Isa 46:11"),
-    (78.0, 80.8, "s", ["This man is represented as a bird of prey."], None),
-    (81.2, 85.7, "s", ["And the Bible describes God as an eagle",
-                       "who is with His people and saves them."], "Ex 19:4; Dt 32:11-12"),
-    (86.4, 90.4, "v", ["Who has stirred up one from the *east*,",
-                       "calling him in righteousness to his service?"], "Isa 41:2"),
-    (90.8, 98.2, "v", ["I will make rivers flow on barren heights,",
-                       "and springs within the valleys.",
-                       "I will turn the desert into pools of water,",
-                       "and the parched ground into springs."], "Isa 41:18"),
-    (98.6, 102.5, "s", ["Such miracles occur only when God,",
-                        "the source of the water of life, comes to this earth."], None),
-    (102.8, 105.7, "s", ["God will come as *a man from a far-off land* in the east."], None),
-    (106.4, 110.4, "s", ["At His first coming, Jesus came from Israel,",
+    (94.6, 101.6, "v", ["From the *east* I summon a bird of prey [an eagle, NET];",
+                        "from a far-off land, *a man* to fulfill my purpose."], "Isa 46:11"),
+    (102.0, 104.8, "s", ["This man is represented as a bird of prey."], None),
+    (105.2, 109.7, "s", ["And the Bible describes God as an eagle",
+                         "who is with His people and saves them."], "Ex 19:4; Dt 32:11-12"),
+    (110.4, 114.4, "v", ["Who has stirred up one from the *east*,",
+                         "calling him in righteousness to his service?"], "Isa 41:2"),
+    (114.8, 122.2, "v", ["I will make rivers flow on barren heights,",
+                         "and springs within the valleys.",
+                         "I will turn the desert into pools of water,",
+                         "and the parched ground into springs."], "Isa 41:18"),
+    (122.6, 126.5, "s", ["Such miracles occur only when God,",
+                         "the source of the water of life, comes to this earth."], None),
+    (126.8, 129.7, "s", ["God will come as *a man from a far-off land* in the east."], None),
+    (130.4, 134.4, "s", ["At His first coming, Jesus came from Israel,",
                          "not from a far-off land in the east."], None),
-    (110.8, 115.2, "s", ["John saw his revelation on the island of Patmos.",
+    (134.8, 139.2, "s", ["John saw his revelation on the island of Patmos.",
                          "Isaiah saw his revelation in the land of Israel."], None),
-    (115.6, 119.2, "s", ["The Republic of *Korea* lies to the east of both."], None),
-    (119.6, 124.4, "s", ["The east must be the place where God\u2019s sealing work begins.",
+    (139.6, 143.2, "s", ["The Republic of *Korea* lies to the east of both."], None),
+    (143.6, 148.4, "s", ["The east must be the place where God\u2019s sealing work begins.",
                          "The seal of God is the *Passover of the new covenant*."], None),
-    (124.8, 129.5, "s", ["The truth of the Passover was revealed again from *Korea*.",
+    (148.8, 153.5, "s", ["The truth of the Passover was revealed again from *Korea*.",
                          "It did not come from India, China, or Japan."], None),
-    (130.6, 135.2, "s", ["Jesus has come again from the Republic of Korea,",
+    (154.6, 159.2, "s", ["Jesus has come again from the Republic of Korea,",
                          "the land in the east."], None),
-    (135.6, 141.0, "s", ["He places the seal of God upon us",
+    (159.6, 165.0, "s", ["He places the seal of God upon us",
                          "and offers us the eternal water of life."], None),
-    (141.4, 147.0, "b", ["*Christ Ahnsahnghong* is the Second Coming Jesus",
+    (165.4, 171.0, "b", ["*Christ Ahnsahnghong* is the Second Coming Jesus",
                          "who has appeared from the east."], None),
-    (147.4, 151.0, "s", ["Let us receive Christ Ahnsahnghong and be saved."], None),
-    (151.4, 157.4, "s", ["Let us boldly proclaim to all people",
+    (171.4, 175.0, "s", ["Let us receive Christ Ahnsahnghong and be saved."], None),
+    (175.4, 181.4, "s", ["Let us boldly proclaim to all people",
                          "that God has come from the east as the Savior."], None),
 ]
 
-# The chain of the lesson: each section settles one thing.
+# The chain of the lesson: each section settles one thing. Times are film time.
 LEDGER = [
-    (44.0, "THE EAST"),
-    (68.0, "THE SECOND COMING JESUS"),
-    (103.6, "A MAN FROM A FAR-OFF LAND"),
-    (126.0, "KOREA"),
-    (142.4, "CHRIST AHNSAHNGHONG"),
+    (56.0, "THE EAST"),
+    (92.0, "THE SECOND COMING JESUS"),
+    (127.6, "A MAN FROM A FAR-OFF LAND"),
+    (150.0, "KOREA"),
+    (166.4, "CHRIST AHNSAHNGHONG"),
 ]
 
 TITLE = "GOD’S COMING FROM THE *EAST*"
@@ -479,7 +514,7 @@ def draw_words(ty, frame, t):
         draw_rule(frame, cx, 0.585 * H, 620 * S * rule, o, S)
 
     # the chain along the bottom
-    if t > LEDGER[0][0] - 0.1 and t < T_CARD + 0.5:
+    if t > LEDGER[0][0] - 0.1 and t < CARD_T + 0.5:
         size, track = 21, 0.20
         f = ty.font(False, size * S, 600)
         gap = 58 * S
@@ -488,7 +523,7 @@ def draw_words(ty, frame, t):
             widths.append(sum(f.getlength(ch) for ch in label) + track * size * S * (len(label) - 1))
         total = sum(widths) + gap * (len(LEDGER) - 1)
         x = cx - total / 2.0
-        out = float(ss(T_CARD + 0.4, T_CARD - 0.4, t))
+        out = float(ss(CARD_T + 0.4, CARD_T - 0.4, t))
         for (ta, label), w in zip(LEDGER, widths):
             a = float(ss(ta, ta + 0.8, t))
             if a > 0:
@@ -893,8 +928,48 @@ class Sign:
         self.ts = (54.5 + rng.random(n) ** 0.8 * 3.4).astype(np.float32)
         self.vx = (rng.uniform(-90, -15, n) * S).astype(np.float32)
         self.nz = Noise(31)
+        self.bolts = [self.bolt(seed) for seed in (3, 11, 21)]
 
-    def draw(self, frame, t):
+    BOLTS = ((79.4, 1.0), (81.0, 0.8), (83.2, 0.55))   # film time, strength
+
+    def bolt(self, seed):
+        """One stroke of lightning running from the east edge of the frame to the west."""
+        cfg = self.cfg
+        W, H, S = cfg.W, cfg.H, cfg.s
+        rng = np.random.default_rng(seed)
+
+        def crack(p0, p1, rough, rounds):
+            pts = [p0, p1]
+            for _ in range(rounds):
+                out = [pts[0]]
+                for a, b in zip(pts[:-1], pts[1:]):
+                    out.append(((a[0] + b[0]) / 2 + rng.normal(0, rough * 0.25), (a[1] + b[1]) / 2 + rng.normal(0, rough)))
+                    out.append(b)
+                pts = out
+                rough *= 0.55
+            return np.array(pts)
+
+        main = crack((1.05 * W, rng.uniform(0.16, 0.30) * H), (-0.05 * W, rng.uniform(0.34, 0.50) * H), 0.085 * H, 7)
+        strokes = [(main, 1.0, 0.0, 1.0)]
+        for _ in range(5):
+            i = int(rng.integers(12, len(main) - 20))
+            end = (main[i, 0] - rng.uniform(0.08, 0.22) * W, main[i, 1] + rng.uniform(0.08, 0.30) * H)
+            s0 = i / (len(main) - 1)
+            strokes.append((crack(tuple(main[i]), end, 0.035 * H, 5), 0.45, s0, s0 + 0.25))
+        xs, ys, ws, ss_ = [], [], [], []
+        for pts, wgt, s0, s1 in strokes:
+            seg = np.hypot(np.diff(pts[:, 0]), np.diff(pts[:, 1]))
+            n = max(int(seg.sum() / max(1.2 * S, 0.6)), 2)
+            u = np.linspace(0.0, 1.0, n)
+            cum = np.concatenate([[0.0], np.cumsum(seg)]) / seg.sum()
+            xs.append(np.interp(u, cum, pts[:, 0]))
+            ys.append(np.interp(u, cum, pts[:, 1]))
+            ws.append(np.full(n, wgt) * (1.0 - 0.6 * u * (wgt < 1.0)))
+            ss_.append(s0 + (s1 - s0) * u)
+        return (np.concatenate(xs).astype(np.float32), np.concatenate(ys).astype(np.float32),
+                np.concatenate(ws).astype(np.float32), np.concatenate(ss_).astype(np.float32))
+
+    def draw(self, frame, t, tc):
         cfg = self.cfg
         W, H, S = cfg.W, cfg.H, cfg.s
         nz = self.nz
@@ -918,7 +993,7 @@ class Sign:
         fib = nz.fbm2(u * 0.06, v * 0.31, 4)
         cloth = weave * (0.45 + 1.1 * fib) * (0.50 + 0.50 * ld)
         ang = np.arctan2(dy, dx)
-        rays = 0.7 + 0.6 * nz.fbm2(ang * 2.6 + 9.0, np.full_like(ang, 0.12 * t), 3)
+        rays = 0.7 + 0.6 * nz.fbm2(ang * 2.6 + 9.0, np.full_like(ang, 0.12 * tc), 3)
         cor = np.where(d > 1.0, 1.9 / (1.0 + ((d - 1.0) / 0.20) ** 2) ** 1.1 * rays + 0.28 / (1.0 + ((d - 1.0) / 0.9) ** 2), 0.0)
         cor = cor * (1.0 - 0.94 * kg) * ss(3.3, 2.2, d)
         ring = np.exp(-((d - 1.015) / 0.02) ** 2) * 0.30 * kg
@@ -970,13 +1045,27 @@ class Sign:
             px, py = xx * 2 / S, yy * 2 / S
             ox, oy = px - 1.10 * 1920, py - 0.38 * 1080
             dd = np.sqrt(ox * ox + oy * oy) / 1080.0
-            rays = 0.62 + 0.76 * nz.fbm2(np.arctan2(oy, -ox) * 5.5 + 3.0, np.full_like(dd, 0.10 * t), 4)
+            rays = 0.62 + 0.76 * nz.fbm2(np.arctan2(oy, -ox) * 5.5 + 3.0, np.full_like(dd, 0.10 * tc), 4)
             light = (2.3 / (1.0 + (dd / 0.36) ** 2) ** 2) * rays + 0.07 / (1.0 + (dd / 1.1) ** 2)
-            c = nz.fbm2((px + 46.0 * (t - 63.0)) * 0.0021 + 2.0, py * 0.0052 + 3.0, 5)
+            c = nz.fbm2((px + 40.0 * (tc - 75.0)) * 0.0021 + 2.0, py * 0.0052 + 3.0, 5)
             cm = ss(0.50, 0.80, c)
             cl = cm * 1.25 / (1.0 + (dd / 0.80) ** 2) ** 1.4
             add = resize((light + cl) * gl, W, H)
             frame += add[..., None] * np.array([1.0, 0.80, 0.50], np.float32)
+        # ---- Mt 24:27: lightning that comes from the east is visible even in the west
+        for (tb, power), (bx, by, bw, bs) in zip(self.BOLTS, self.bolts):
+            age = tc - tb
+            if 0.0 <= age < 1.3:
+                glow = (math.exp(-age / 0.20) + 0.30 * math.exp(-age / 0.55)) * power
+                glow *= 0.75 + 0.25 * math.sin(age * 70.0)
+                w = (bw * (bs <= age / 0.14)).astype(np.float32)
+                acc = np.zeros(H * W, np.float32)
+                splat(acc, bx, by, w, W, H)
+                acc = acc.reshape(H, W)
+                img = fblur(acc, 1.1 * S) * 5.0 + fblur(acc, 7.0 * S) * 3.0
+                frame += (img * glow)[..., None] * np.array([0.86, 0.92, 1.0], np.float32)
+                ramp = (0.25 + 0.75 * np.linspace(0.0, 1.0, W, dtype=np.float32) ** 1.5)[None, :, None]
+                frame += ramp * (0.16 * glow) * np.array([0.80, 0.86, 1.0], np.float32)
 
 
 class Eagle:
@@ -1227,6 +1316,7 @@ class Film:
         self._waters = None
         self.lights = Lights(cfg, self.globe)
         self.labels = []
+        self.tc = 0.0
 
     @property
     def waters(self):
@@ -1257,10 +1347,10 @@ class Film:
                    R=math.exp(lerp(math.log(home["R"]), math.log(beth["R"]), z)), cx=0.5, cy=0.43)
         behind = float(np.interp(t, [0.0, 26.0, 27.0, 31.5, 46.0], [3.4, 3.8, 4.1, 4.95, 5.25]))
         sun = (-cam["lat"] + 2.0, cam["lon"] + 180.0 - behind)
-        frame = self.globe.render(cam, sun, t=t, cloud_amt=lerp(0.85, 0.35, z),
+        frame = self.globe.render(cam, sun, t=self.tc, cloud_amt=lerp(0.85, 0.35, z),
                                   night_gain=lerp(1.25, 2.6, z))
         wg = float(ss(12.4, 10.0, t) + ss(22.0, 26.0, t)) * float(lerp(1.0, 0.72, ss(26.0, 32.0, t)))
-        self.winds.draw(frame, t, (0.5 * W, 0.43 * H), 1.42 * home["R"] * S, gain=min(wg, 1.0))
+        self.winds.draw(frame, self.tc, (0.5 * W, 0.43 * H), 1.42 * home["R"] * S, gain=min(wg, 1.0))
         if 13.8 < t < 22.4:
             o = float(ss(14.3, 15.2, t) * ss(21.6, 20.4, t))
             x, y, vis = self.globe.project(*PLACES["bethlehem"])
@@ -1290,7 +1380,7 @@ class Film:
         cfg = self.cfg
         dim = float(lerp(0.9, 0.30, ss(54.5, 58.5, t)))
         frame = self.globe.stars * dim
-        self.sign.draw(frame, t)
+        self.sign.draw(frame, t, self.tc)
         return frame
 
     # 70 to 86 s ----------------------------------------------------------------
@@ -1301,12 +1391,12 @@ class Film:
         cam = dict(lon=112.0 - 3.0 * u, lat=27.0, R=980.0 + 30.0 * u, fov=38.0, cx=0.30, cy=1.02)
         sx, sy = lerp(1384.0, 1440.0, u), lerp(556.0, 470.0, u)
         sun = self.globe.dir_from_screen(cam, sx, sy)
-        frame = self.globe.render(cam, sun, t=t, cloud_amt=0.9, night_gain=1.5, star_gain=0.8)
+        frame = self.globe.render(cam, sun, t=self.tc, cloud_amt=0.9, night_gain=1.5, star_gain=0.8)
         e = float(ss(0.0, 1.0, u))
         ex = lerp(1.10, 0.36, e ** 0.85) * W
-        ey = (lerp(0.17, 0.30, e) + 0.018 * math.sin(t * 0.9)) * H
+        ey = (lerp(0.17, 0.30, e) + 0.018 * math.sin(self.tc * 0.9)) * H
         radiant = 1.0 + 0.8 * float(ss(81.0, 83.5, t))
-        self.eagle.draw(frame, ex, ey, lerp(66.0, 104.0, e) * S, t, gain=radiant)
+        self.eagle.draw(frame, ex, ey, lerp(66.0, 104.0, e) * S, self.tc, gain=radiant)
         return frame
 
     # 86 to 106 s ---------------------------------------------------------------
@@ -1369,14 +1459,14 @@ class Film:
         cfg = self.cfg
         W, H, S = cfg.W, cfg.H, cfg.s
         cam = self.korea_cam(t)
-        frame = self.globe.render(cam, self.sun_at(t), t=t, cloud_amt=0.22, night_gain=2.5, star_gain=0.6)
+        frame = self.globe.render(cam, self.sun_at(t), t=self.tc, cloud_amt=0.22, night_gain=2.5, star_gain=0.6)
         g = self.globe
         for name, key, ta, dxl, dyl, al in (("PATMOS", "patmos", 111.0, -20, -22, "right"),
                                             ("ISRAEL", "israel", 113.0, -4, 46, "center")):
             o = float(ss(ta, ta + 0.8, t) * ss(129.8, 128.4, t))
             x, y, vis = g.project(*PLACES[key])
             if vis and o > 0:
-                self.marker(frame, float(x), float(y), o, t - ta, size=0.8)
+                self.marker(frame, float(x), float(y), o, self.tc, size=0.8)
                 self.labels.append((name, float(x) + dxl * S, float(y) + dyl * S, o, al))
         p1 = float(ss(115.4, 118.2, t))
         p2 = float(ss(115.8, 118.4, t))
@@ -1387,7 +1477,7 @@ class Film:
         ok = float(ss(117.9, 118.9, t))
         if ok > 0:
             blaze = 1.0 + 1.4 * float(ss(124.8, 126.2, t))
-            self.marker(frame, float(kx), float(ky), ok, t - 117.9, size=1.0 * blaze ** 0.5)
+            self.marker(frame, float(kx), float(ky), ok, self.tc, size=1.0 * blaze ** 0.5)
             self.labels.append(("KOREA", float(kx) + 4 * S, float(ky) - 74 * S, ok * float(ss(129.9, 129.0, t)), "center"))
         self.seal(frame, float(kx), float(ky), float(ss(120.6, 121.4, t)), t - 120.6)
         return frame
@@ -1401,23 +1491,25 @@ class Film:
         cam = dict(lon=lerp(a["lon"], b["lon"], k), lat=lerp(a["lat"], b["lat"], k),
                    R=math.exp(lerp(math.log(a["R"]), math.log(b["R"]), k)),
                    cx=0.5, cy=lerp(a["cy"], b["cy"], k))
-        frame = self.globe.render(cam, self.sun_at(t), t=t, cloud_amt=lerp(0.22, 0.6, k),
+        frame = self.globe.render(cam, self.sun_at(t), t=self.tc, cloud_amt=lerp(0.22, 0.6, k),
                                   night_gain=lerp(2.5, 1.4, k), star_gain=lerp(0.6, 1.0, k))
         g = self.globe
         self.lights.draw(frame, g, t)
         kx, ky, vis = g.project(*PLACES["korea"])
         if vis:
-            self.marker(frame, float(kx), float(ky), 1.0, t - 117.9, size=lerp(1.5, 0.9, k), ring=t < 150)
+            self.marker(frame, float(kx), float(ky), 1.0, self.tc, size=lerp(1.5, 0.9, k), ring=t < 150)
             self.seal(frame, float(kx), float(ky), float(ss(133.0, 130.0, t)), 10.0)
         wg = float(ss(133.5, 139.0, t))
-        self.winds.draw(frame, t, (0.5 * W, b["cy"] * H), 1.42 * b["R"] * S, gain=wg * 0.9)
+        self.winds.draw(frame, self.tc, (0.5 * W, b["cy"] * H), 1.42 * b["R"] * S, gain=wg * 0.9)
         return frame
 
     # ---------------------------------------------------------------------------
     def frame(self, n, poster=False):
         cfg = self.cfg
         S = cfg.s
-        t = n / cfg.fps
+        tf = n / cfg.fps                 # film time: words, music and all drifting motion
+        t = float(story(tf))             # story time: what happens in the picture
+        self.tc = tf
         self.labels = []
         SCRIM[0] = 0.40
         if t < T_SIGN:
@@ -1434,11 +1526,11 @@ class Film:
         else:
             hdr = self.scene_end(t)
         img = self.finish(hdr, n)
-        dip = float(ss(-0.05, 0.3, t) * ss(DUR, DUR - 1.4, t))
+        dip = float(ss(-0.05, 0.3, tf) * ss(FILM, FILM - 1.4, tf))
         for tb in (T_SIGN, T_EAGLE, T_WATER, T_KOREA):
             dip *= float(ss(0.0, 0.45, abs(t - tb)))
-        if t > T_CARD:
-            dip *= float(lerp(1.0, 0.26, ss(T_CARD, T_CARD + 1.6, t)))
+        if tf > CARD_T:
+            dip *= float(lerp(1.0, 0.24, ss(CARD_T, CARD_T + 1.6, tf)))
         img *= dip
         for text, x, y, o, al in self.labels:
             self.type.line(img, text, x, y, 21, o * dip, weight=600, tracking=0.22, color=GOLD, align=al, glow=0.3)
@@ -1446,29 +1538,38 @@ class Film:
             self.type.line(img, TITLE, cfg.W / 2.0, 0.90 * cfg.H, 62, 1.0, weight=500, tracking=0.19, glow=0.25)
             draw_rule(img, cfg.W / 2.0 - 30 * S, 0.935 * cfg.H, 600 * S, 1.0, S)
         else:
-            draw_words(self.type, img, t)
-            if t > T_CARD:
-                draw_card(self.type, img, t)
+            draw_words(self.type, img, tf)
+            if tf > CARD_T:
+                draw_card(self.type, img, tf)
         return (np.clip(img, 0, 1) * 255.0 + 0.5).astype(np.uint8)
 
 
 def draw_card(ty, frame, t):
+    """The closing card. t is film time."""
     cfg = ty.cfg
     W, H, S = cfg.W, cfg.H, cfg.s
     cx = W / 2.0
-    o = float(ss(T_CARD + 0.8, T_CARD + 2.0, t) * ss(DUR - 0.4, DUR - 1.6, t))
-    ty.line(frame, TITLE, cx, 0.43 * H, 60, o, weight=500, tracking=0.19, glow=0.25)
-    draw_rule(frame, cx - 30 * S, 0.475 * H, 590 * S * float(ss(T_CARD + 1.0, T_CARD + 2.6, t)), o, S)
-    ty.line(frame, "FROM THE LESSON EA STEP 5-10", cx, 0.535 * H, 21, o, weight=600, tracking=0.22, color=DIMGOLD)
-    o2 = o * float(ss(T_CARD + 2.2, T_CARD + 3.4, t)) * 0.80
-    ty.line(frame, "Every picture and every sound in this film was computed by one program.", cx, 0.80 * H, 27, o2)
-    ty.line(frame, "Written by Claude Fable 5.2. No camera, no footage, no image generator.", cx, 0.84 * H, 27, o2)
-    ty.line(frame, "COASTLINES: NATURAL EARTH    TYPEFACE: EB GARAMOND", cx, 0.90 * H, 15, o2 * 0.8,
+    o = float(ss(CARD_T + 0.8, CARD_T + 2.0, t) * ss(FILM - 0.4, FILM - 1.6, t))
+    ty.line(frame, TITLE, cx, 0.30 * H, 60, o, weight=500, tracking=0.19, glow=0.25)
+    draw_rule(frame, cx - 30 * S, 0.345 * H, 590 * S * float(ss(CARD_T + 1.0, CARD_T + 2.6, t)), o, S)
+    ty.line(frame, "FROM THE LESSON EA STEP 5-10", cx, 0.405 * H, 21, o, weight=600, tracking=0.22, color=DIMGOLD)
+    # The Mystery of God and the Spring of the Water of Life, ch. 16, p. 116
+    oe = o * float(ss(CARD_T + 2.6, CARD_T + 3.8, t))
+    ty.line(frame, "\u201c. . . the gospel [lightning] the light of life will come from the *east*, Korea,",
+            cx, 0.560 * H, 36, oe, italic=True, t=t, t0=CARD_T + 2.6, dt=0.06)
+    ty.line(frame, "and be preached to the whole world like lightning in a flash.\u201d",
+            cx, 0.605 * H, 36, oe, italic=True, t=t, t0=CARD_T + 3.5, dt=0.06)
+    ty.line(frame, "THE MYSTERY OF GOD AND THE SPRING OF THE WATER OF LIFE, CH. 16", cx, 0.655 * H, 19, oe * 0.9,
+            weight=600, tracking=0.18, color=DIMGOLD)
+    o2 = o * float(ss(CARD_T + 5.4, CARD_T + 6.6, t)) * 0.80
+    ty.line(frame, "Every picture and every sound in this film was computed by one program.", cx, 0.830 * H, 27, o2)
+    ty.line(frame, "Written by Claude Fable 5.2. No camera, no footage, no image generator.", cx, 0.870 * H, 27, o2)
+    ty.line(frame, "COASTLINES: NATURAL EARTH    TYPEFACE: EB GARAMOND", cx, 0.925 * H, 15, o2 * 0.8,
             weight=600, tracking=0.22, color=IVORY * 0.8)
 
 
 # ----------------------------------------------------------------------------- the sound
-# 60 beats a minute. A 2 s pickup, then 41 bars of four beats. Everything is added up from
+# 60 beats a minute. A 2 s pickup, then 48 bars of four beats. Everything is added up from
 # sine waves and shaped noise: there are no recordings and no sampled instruments.
 
 SR = 48000
@@ -1677,6 +1778,14 @@ class Score:
         for ch, p in ((0, -0.6), (1, 0.6)):
             self.put(t_peak - rise, self.noise(n, lo, hi) * e, p + pan, gain * 0.7, 0.5)
 
+    def thunder(self, t0, gain):
+        """A crack and a long roll, travelling from the right (east) to the left (west)."""
+        n = int(3.4 * SR)
+        t = np.arange(n) / SR
+        crack = self.noise(n, 500, 5200) * np.exp(-t / 0.06)
+        roll = self.noise(n, 70, 420) * np.exp(-t / 0.95) * (0.62 + 0.38 * np.sin(2 * math.pi * 6.0 * t + 1.0))
+        self.put(t0, (0.8 * crack + roll).astype(np.float32), 0.6, gain, 0.6, pan_to=-0.5)
+
     def wind(self, t0, t1, level):
         """The four winds: three bands of noise, each wandering on its own. level(t) sets loudness."""
         n = int((t1 - t0) * SR)
@@ -1689,17 +1798,36 @@ class Score:
                 self.put(t0, self.noise(n, lo, hi) * lev * lfo.astype(np.float32), pan, g, 0.25)
 
 
+def J(k):
+    """Bar in the lesson's own score -> bar in the film, now that three passages are let in."""
+    return k if k <= 7 else (k + 3 if k <= 15 else k + 6)
+
+
+# the bars that carry the passages from the truth books: bar in the film -> chords
+NEW_BARS = {8: [("Gm", 0, 4)], 9: [("Bb", 0, 4)], 10: [("C", 0, 4)],        # Eze 43:2 and the Greek of Rev 7:2
+            19: [("Eb", 0, 4)], 20: [("Bb", 0, 4)], 21: [("F", 0, 4)],      # Mt 24:27, the lightning
+            47: [("D", 0, 4)]}                                               # the closing line
+NEW_GAIN = {8: (.065, .035, 7.5), 9: (.072, .040, 7.5), 10: (.080, .040, 7.5), 19: (.085, .050, 15.5),
+            20: (.090, .055, 15.5), 21: (.100, .060, 15.5), 47: (.070, .050, 40.0)}   # pad, choir, place in the arc
+MEL_GLORY = [(8, 0, "G4", 1), (8, 1, "A4", 1), (8, 2, "Bb4", 1), (8, 3, "D5", 1), (9, 0, "D5", 2), (9, 2, "C5", 1),
+             (9, 3, "Bb4", 1), (10, 0, "C5", 1), (10, 1, "D5", 1), (10, 2, "E5", 1), (10, 3, "G5", 1)]
+
+
 def compose():
-    sc = Score(DUR)
+    sc = Score(FILM)
+    f = fwd                                                # story time -> film time, for everything tied to the picture
+    trem = lambda t: 1.0 + 0.25 * np.sin(2 * math.pi * 5.3 * t)
 
     # ---- the winds
     def open_level(t):
         rush = np.where(t < 2.0, 0.06 + 1.9 * (np.clip(t, 0, 2) / 2.0) ** 2.2, 0.0)
-        held = np.where(t >= 2.0, 0.34 * (1.0 + 0.25 * np.sin(2 * math.pi * 5.3 * t)) * np.exp(-(t - 2.0) / 30.0), 0.0)
+        held = np.where(t >= 2.0, 0.34 * trem(t) * np.exp(-(t - 2.0) / 30.0), 0.0)
         return (rush + held) * ss(12.6, 10.0, t)
     sc.wind(0.0, 12.6, open_level)
-    sc.wind(21.5, 47.0, lambda t: 0.13 * ss(21.5, 26.0, t) * ss(47.0, 44.0, t) * (1.0 + 0.25 * np.sin(2 * math.pi * 5.3 * t)))
-    sc.wind(133.0, 166.0, lambda t: 0.085 * ss(133.0, 139.0, t) * ss(166.0, 158.0, t) * (1.0 + 0.25 * np.sin(2 * math.pi * 5.3 * t)))
+    w1 = f(47.0)
+    sc.wind(21.5, w1, lambda t: 0.13 * ss(21.5, 26.0, t) * ss(w1, w1 - 3.0, t) * trem(t))
+    w2 = f(133.0)
+    sc.wind(w2, FILM, lambda t: 0.085 * ss(w2, w2 + 6.0, t) * ss(FILM, FILM - 8.0, t) * trem(t))
     sc.swell(2.0, 1.9, 0.45, lo=2500, hi=10000, fall=0.5)
     sc.drum(2.0, 1.6, f0=92, f1=44, decay=2.4)          # the winds are stopped
     sc.sub(2.0, "D2", 7.5, 0.30, attack=0.02, release=3.0)
@@ -1710,11 +1838,12 @@ def compose():
         sc.pad(3.0, note, 20.0, g, pan=p, bright=2.0, attack=4.0, release=4.0, send=0.9)
 
     # ---- harmony
-    for k, items in PROG.items():
+    bars = [(J(k), k, items, PAD_GAIN[k], CHOIR_GAIN.get(k)) for k, items in PROG.items()]
+    bars += [(j, NEW_GAIN[j][2], items, NEW_GAIN[j][0], NEW_GAIN[j][1]) for j, items in NEW_BARS.items()]
+    for j, k, items, g, cg in bars:
         for chord, beat, beats in items:
-            t0 = bar(k, beat)
+            t0 = bar(j, beat)
             dur = beats * 1.0
-            g = PAD_GAIN[k]
             notes = CHORDS[chord]
             for i, note in enumerate(notes):
                 sc.pad(t0, note, dur, g * (1.0 if i else 1.15), pan=(-0.5, 0.5, -0.25, 0.25)[i % 4],
@@ -1722,13 +1851,12 @@ def compose():
             if k >= 6:
                 sc.sub(t0, BASS[chord], dur, 0.115 + (0.04 if k >= 32 else 0.0) - (0.05 if k == 21 else 0.0),
                        attack=0.25, release=0.9)
-            cg = CHOIR_GAIN.get(k)
             if cg:
                 top = [n_[:-1] + str(int(n_[-1]) + 1) for n_ in notes[1:3]] + [notes[-1]]
                 for i, note in enumerate(top):
                     sc.choir(t0, note, dur, cg, pan=(-0.4, 0.4, 0.0)[i], attack=min(1.5, dur * 0.45))
 
-    # ---- the question: four slow harp notes, left unanswered
+    # ---- the question: slow harp notes, left unanswered
     for (b_, beat, note) in ((2, 0, "D4"), (2, 2, "A4"), (3, 0, "D5"), (3, 2, "F4"), (4, 0, "Bb4"), (4, 2, "D5"), (5, 0, "E5")):
         sc.harp(bar(b_, beat), note, 0.10, pan=0.1, decay=2.6)
     sc.bell(22.9, "A5", 0.05, pan=0.3, decay=3.5)
@@ -1736,42 +1864,53 @@ def compose():
 
     # ---- from the east: every new voice enters on the right and walks to the middle
     for (k, beat, note, beats) in MEL_EAST:
-        t0 = bar(k, beat)
+        t0 = bar(J(k), beat)
         sc.horn(t0, note, beats * 0.97, 0.14, pan=0.45, pan_to=0.0)
         sc.bell(t0, note[:-1] + str(int(note[-1]) + 1), 0.036, pan=0.5, decay=2.0)
     sc.swell(31.5, 3.6, 0.10, fall=2.5, pan=0.5)
-    sc.bell(44.0, "D6", 0.05, pan=0.5, decay=3.0)
+    for (j, beat, note, beats) in MEL_GLORY:               # Eze 43:2 and "the rising of the sun"
+        t0 = bar(j, beat)
+        sc.horn(t0, note, beats * 0.97, 0.11, pan=0.4, pan_to=0.0)
+        sc.bell(t0, note[:-1] + str(int(note[-1]) + 1), 0.030, pan=0.5, decay=2.2)
+    sc.bell(f(44.0), "D6", 0.05, pan=0.5, decay=3.0)
 
     # ---- the sign: the sun, the moon, the stars
-    sc.drum(50.2, 0.55, f0=84, f1=46, decay=1.8)
-    sc.sub(50.2, "Eb2", 5.0, 0.12, attack=0.05, release=2.5)
-    sc.drum(52.8, 0.45, f0=78, f1=44, decay=1.8)
+    sc.drum(f(50.2), 0.55, f0=84, f1=46, decay=1.8)
+    sc.sub(f(50.2), "Eb2", 5.0, 0.12, attack=0.05, release=2.5)
+    sc.drum(f(52.8), 0.45, f0=78, f1=44, decay=1.8)
     for note, g in (("D5", 0.014), ("Eb5", 0.014), ("A5", 0.009)):
-        sc.pad(52.6, note, 5.0, g, pan=0.0, bright=1.6, attack=1.5, release=2.5, send=0.9)
+        sc.pad(f(52.6), note, 5.0, g, pan=0.0, bright=1.6, attack=1.5, release=2.5, send=0.9)
     fall = ["G6", "Eb6", "D6", "C6", "Bb5", "G5", "F5", "Eb5", "D5", "C5", "Bb4", "G4", "Eb4", "C4"]
     for i, note in enumerate(fall):
-        sc.bell(54.6 + 0.26 * i, note, 0.050 * (1.0 - 0.03 * i), pan=0.7 - 0.1 * i, decay=1.8, send=0.8)
-    sc.swell(63.2, 2.0, 0.07, fall=3.0, pan=0.5)
-    sc.swell(70.0, 4.5, 0.20, fall=2.2, pan=0.3)
+        sc.bell(f(54.6) + 0.26 * i, note, 0.050 * (1.0 - 0.03 * i), pan=0.7 - 0.1 * i, decay=1.8, send=0.8)
+    sc.swell(f(63.2), 2.0, 0.07, fall=3.0, pan=0.5)
+
+    # ---- Mt 24:27: lightning from the east, heard crossing to the west
+    for tb, power in Sign.BOLTS:
+        sc.thunder(tb, 0.50 * power)
+        sc.drum(tb + 0.05, 0.50 * power, f0=88, f1=44, decay=1.6)
+        sc.bell(tb, "D6" if power > 0.9 else "Bb5", 0.03 * power, pan=0.7, decay=1.6, send=0.9)
+    sc.swell(f(70.0), 4.5, 0.20, fall=2.2, pan=0.3)
 
     # ---- the eagle
-    sc.drum(70.0, 0.55, decay=1.6)
+    sc.drum(f(70.0), 0.55, decay=1.6)
     for (k, beat, note, beats) in MEL_EAGLE:
-        t0 = bar(k, beat)
+        t0 = bar(J(k), beat)
         sc.horn(t0, note, beats * 0.98, 0.18, pan=0.35, pan_to=-0.15)
         sc.pad(t0, note[:-1] + str(int(note[-1]) + 1), beats * 0.9, 0.022, pan=0.3, bright=1.4, attack=0.3, release=0.8)
 
     # ---- parched ground, then springs
     for i, t0 in enumerate((86.6, 87.9, 88.7, 89.8, 90.3)):
-        sc.harp(t0, ("B2", "F#3", "B2", "D3", "F#3")[i], 0.05, pan=-0.3 + 0.15 * i, decay=0.5, send=0.2)
-    sc.bell(91.0, "D6", 0.07, pan=0.6, decay=3.0)
-    sc.bell(91.0, "B5", 0.05, pan=0.3, decay=3.0)
+        sc.harp(f(t0), ("B2", "F#3", "B2", "D3", "F#3")[i], 0.05, pan=-0.3 + 0.15 * i, decay=0.5, send=0.2)
+    spring = f(91.0)
+    sc.bell(spring, "D6", 0.07, pan=0.6, decay=3.0)
+    sc.bell(spring, "B5", 0.05, pan=0.3, decay=3.0)
     arps = {22: ["G3", "D4", "G4", "B4", "D5", "B4", "G4", "D4"], 23: ["F#3", "D4", "F#4", "A4", "D5", "A4", "F#4", "D4"],
             24: ["E3", "B3", "E4", "G4", "B4", "G4", "E4", "B3"], 25: ["A3", "E4", "A4", "D5", "E5", "C#5", "A4", "E4"]}
     for k, notes in arps.items():
         for i, note in enumerate(notes):
-            t0 = bar(k, i * 0.5)
-            if t0 < 91.0:
+            t0 = bar(J(k), i * 0.5)
+            if t0 < spring:
                 continue
             sc.harp(t0, note, 0.075 + 0.006 * (k - 22), pan=0.30 - 0.12 * (k - 22) + 0.25 * math.sin(i * 1.7), decay=1.7)
             if k >= 23 and i % 2 == 0:
@@ -1779,40 +1918,42 @@ def compose():
 
     # ---- the map: a quiet pulse, then the line of light runs east
     for i in range(24):
-        t0 = 106.0 + i
+        t0 = f(106.0) + i
         sc.drum(t0, 0.13 + 0.006 * i, f0=84, f1=56, decay=0.5, send=0.15)
         if i % 2 == 1:
             sc.drum(t0 + 0.28, 0.07 + 0.003 * i, f0=78, f1=56, decay=0.4, send=0.15)
     run = ["D3", "E3", "F#3", "A3", "B3", "D4", "E4", "F#4", "A4", "B4", "D5", "E5", "F#5", "A5", "B5", "D6"]
     for i, note in enumerate(run):
-        sc.harp(115.5 + 2.55 * (i / (len(run) - 1)) ** 0.85, note, 0.07, pan=-0.75 + 1.5 * i / (len(run) - 1), decay=1.5)
-    sc.bell(118.0, "A5", 0.085, pan=0.65, decay=3.4)
-    sc.bell(118.0, "E6", 0.05, pan=0.65, decay=3.0)
-    sc.bell(120.6, "A2", 0.16, pan=0.4, decay=6.0, send=0.9)       # the seal
-    sc.bell(120.6, "E3", 0.08, pan=0.4, decay=5.0, send=0.9)
-    sc.bell(126.0, "E6", 0.05, pan=0.5, decay=3.0)
-    sc.swell(130.0, 4.0, 0.22, fall=2.4, pan=0.3)
+        sc.harp(f(115.5) + 2.55 * (i / (len(run) - 1)) ** 0.85, note, 0.07, pan=-0.75 + 1.5 * i / (len(run) - 1), decay=1.5)
+    sc.bell(f(118.0), "A5", 0.085, pan=0.65, decay=3.4)
+    sc.bell(f(118.0), "E6", 0.05, pan=0.65, decay=3.0)
+    sc.bell(f(120.6), "A2", 0.16, pan=0.4, decay=6.0, send=0.9)       # the seal
+    sc.bell(f(120.6), "E3", 0.08, pan=0.4, decay=5.0, send=0.9)
+    sc.bell(f(126.0), "E6", 0.05, pan=0.5, decay=3.0)
+    sc.swell(f(130.0), 4.0, 0.22, fall=2.4, pan=0.3)
 
     # ---- the conclusion: the four rising notes, now in the major
-    sc.drum(130.0, 0.6, decay=1.8)
+    sc.drum(f(130.0), 0.6, decay=1.8)
     for (k, beat, note, beats) in MEL_END:
-        t0 = bar(k, beat)
+        t0 = bar(J(k), beat)
         sc.horn(t0, note, beats * 0.98, 0.20, pan=0.2 if k < 34 else 0.0, pan_to=-0.1)
         sc.pad(t0, note[:-1] + str(int(note[-1]) + 1), beats * 0.92, 0.030, pan=-0.2, bright=1.5, attack=0.25, release=0.9)
         if beats >= 2:
             sc.bell(t0, note[:-1] + str(int(note[-1]) + 1), 0.035, pan=0.4, decay=2.6)
     glint = np.random.default_rng(99)                      # the lights coming on, one small bell each
     for i in range(70):
-        t0 = 132.0 + 20.0 * (i / 70.0) ** 0.8 + glint.random() * 0.3
+        t0 = f(132.0) + 20.0 * (i / 70.0) ** 0.8 + glint.random() * 0.3
         note = ("D6", "E6", "F#6", "A6", "B6", "D7")[int(glint.integers(0, 6))]
         sc.bell(t0, note, 0.007 + 0.006 * glint.random(), pan=float(lerp(0.7, glint.uniform(-0.8, 0.8), i / 70.0)),
                 decay=1.3, send=0.9)
-    sc.swell(142.0, 3.4, 0.26, fall=3.0)
-    sc.drum(142.0, 0.75, f0=92, f1=46, decay=2.2)
-    sc.bell(142.4, "D6", 0.07, pan=0.5, decay=4.0)
-    sc.drum(158.0, 0.40, decay=2.0)
+    sc.swell(f(142.0), 3.4, 0.26, fall=3.0)
+    sc.drum(f(142.0), 0.75, f0=92, f1=46, decay=2.2)
+    sc.bell(f(142.4), "D6", 0.07, pan=0.5, decay=4.0)
+    sc.drum(CARD_T, 0.40, decay=2.0)
     for i, note in enumerate(("D5", "E5", "F#5", "A5")):
-        sc.bell(159.0 + 0.9 * i, note, 0.05, pan=0.7 - 0.3 * i, decay=3.5, send=0.85)
+        sc.bell(CARD_T + 1.0 + 0.9 * i, note, 0.05, pan=0.7 - 0.3 * i, decay=3.5, send=0.85)
+    sc.horn(bar(47), "D5", 3.6, 0.10, pan=0.0)             # the last bar, under the closing line
+    sc.bell(bar(47), "D6", 0.045, pan=0.3, decay=4.0, send=0.9)
 
     # ---- the room: a large hall made from decaying noise
     n_ir = int(3.4 * SR)
@@ -1825,7 +1966,7 @@ def compose():
         ir /= math.sqrt(np.sum(ir * ir))
         wet = np.fft.irfft(np.fft.rfft(sc.wet[:, ch].astype(np.float64), nfft) * np.fft.rfft(ir, nfft), nfft)[: sc.n]
         out[:, ch] += 0.95 * wet
-    fade = ss(0.0, 0.05, np.arange(sc.n) / SR) * ss(DUR - 0.05, DUR - 3.5, np.arange(sc.n) / SR)
+    fade = ss(0.0, 0.05, np.arange(sc.n) / SR) * ss(FILM - 0.05, FILM - 3.5, np.arange(sc.n) / SR)
     out *= fade[:, None]
     # tone balance: clear the rumble, ease the lows, open the top
     fr = np.fft.rfftfreq(sc.n, 1.0 / SR) + 1e-6
@@ -1928,7 +2069,7 @@ def main():
         return
 
     # the whole film: picture in parallel pieces, the score, then join them
-    total = int(round(DUR * cfg.fps))
+    total = int(round(FILM * cfg.fps))
     jobs = max(1, min(args.jobs, 16))
     cuts = [round(total * i / jobs) for i in range(jobs + 1)]
     parts, procs = [], []

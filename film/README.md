@@ -1,6 +1,6 @@
 # Film: God's Coming From the East
 
-A film of the lesson EA Step 5-10, about 2 minutes 46 seconds, 1920 x 1080, with its own score.
+A film of the lesson EA Step 5-10, 3 minutes 14 seconds, 1920 x 1080, with its own score.
 One program, `from_the_east.py`, computes every picture and every sound. There is no camera,
 no footage, no image generator and no recorded audio.
 
@@ -17,6 +17,21 @@ Every line on screen is taken from
   the four winds are the final disaster still ahead, the map only says Korea is east of Patmos and
   Israel (no latitudes or distances), the word is "comes" and not "born", and the conclusion
   quotes no verse and ends with both calls: receive, then proclaim.
+
+Four passages come from the truth books in the Drive library (`Church/Truth Book/AI Library`),
+each shown with its book and chapter:
+
+| On screen | Source |
+| --- | --- |
+| Eze 43:2, "the glory of the God of Israel coming from the east" | *The Mystery of God and the Spring of the Water of Life*, ch. 33, p. 212 |
+| "In the original Greek text . . . ascending from the rising of the sun." | *The Last Plagues and the Seal of God*, ch. 15, p. 68 |
+| Mt 24:27 and "This verse testifies that the truth is to come from the east in the last days." | *The Mystery of God and the Spring of the Water of Life*, ch. 16, pp. 115-117 |
+| Closing card: "the gospel [lightning] the light of life will come from the east, Korea . . ." | same book, ch. 16, p. 116 |
+
+They sit in Sections 1 and 2 and on the closing card. Section 4 and the conclusion stay as the
+lesson has them, with no added verse. The wording was read from the library's text files, which
+are machine-read from the scanned books, so compare these four with the searchable PDFs before
+publishing.
 
 To change any wording, edit the `CUES` list near the top of `from_the_east.py`.
 
