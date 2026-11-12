@@ -1,0 +1,41 @@
+name: Render film (manual)
+
+# Renders film/from_the_east.py to video. It never runs by itself:
+# start it from the Actions tab, or push a change to film/.render-request on the film branch.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["film-from-the-east"]
+    paths: ["film/.render-request"]
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          python -m pip install --quiet numpy==2.4.4 pillow==12.3.0
+          nproc
+      - name: Render
+        run: python film/from_the_east.py --jobs "$(nproc)"
+      - name: Sound levels
+        run: ffmpeg -hide_banner -nostats -i film/out/gods_coming_from_the_east.mp4 -af ebur128=peak=true -f null - 2>&1 | tail -14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gods-coming-from-the-east
+          path: |
+            film/out/gods_coming_from_the_east.mp4
+            film/out/gods_coming_from_the_east_web.mp4
+            film/out/gods_coming_from_the_east_poster.jpg
+          retention-days: 14
+          compression-level: 0
