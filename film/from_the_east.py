@@ -419,7 +419,7 @@ CUES = [
     (110.8, 115.2, "s", ["John saw his revelation on the island of Patmos.",
                          "Isaiah saw his revelation in the land of Israel."], None),
     (115.6, 119.2, "s", ["The Republic of *Korea* lies to the east of both."], None),
-    (119.6, 124.4, "s", ["The east must be the place where God's sealing work begins.",
+    (119.6, 124.4, "s", ["The east must be the place where God\u2019s sealing work begins.",
                          "The seal of God is the *Passover of the new covenant*."], None),
     (124.8, 129.5, "s", ["The truth of the Passover was revealed again from *Korea*.",
                          "It did not come from India, China, or Japan."], None),
@@ -1788,9 +1788,9 @@ def compose():
         sc.harp(115.5 + 2.55 * (i / (len(run) - 1)) ** 0.85, note, 0.07, pan=-0.75 + 1.5 * i / (len(run) - 1), decay=1.5)
     sc.bell(118.0, "A5", 0.085, pan=0.65, decay=3.4)
     sc.bell(118.0, "E6", 0.05, pan=0.65, decay=3.0)
-    sc.bell(120.6, "D3", 0.16, pan=0.4, decay=6.0, send=0.9)       # the seal
-    sc.bell(120.6, "A3", 0.08, pan=0.4, decay=5.0, send=0.9)
-    sc.bell(126.0, "D6", 0.05, pan=0.5, decay=3.0)
+    sc.bell(120.6, "A2", 0.16, pan=0.4, decay=6.0, send=0.9)       # the seal
+    sc.bell(120.6, "E3", 0.08, pan=0.4, decay=5.0, send=0.9)
+    sc.bell(126.0, "E6", 0.05, pan=0.5, decay=3.0)
     sc.swell(130.0, 4.0, 0.22, fall=2.4, pan=0.3)
 
     # ---- the conclusion: the four rising notes, now in the major
@@ -1801,6 +1801,12 @@ def compose():
         sc.pad(t0, note[:-1] + str(int(note[-1]) + 1), beats * 0.92, 0.030, pan=-0.2, bright=1.5, attack=0.25, release=0.9)
         if beats >= 2:
             sc.bell(t0, note[:-1] + str(int(note[-1]) + 1), 0.035, pan=0.4, decay=2.6)
+    glint = np.random.default_rng(99)                      # the lights coming on, one small bell each
+    for i in range(70):
+        t0 = 132.0 + 20.0 * (i / 70.0) ** 0.8 + glint.random() * 0.3
+        note = ("D6", "E6", "F#6", "A6", "B6", "D7")[int(glint.integers(0, 6))]
+        sc.bell(t0, note, 0.007 + 0.006 * glint.random(), pan=float(lerp(0.7, glint.uniform(-0.8, 0.8), i / 70.0)),
+                decay=1.3, send=0.9)
     sc.swell(142.0, 3.4, 0.26, fall=3.0)
     sc.drum(142.0, 0.75, f0=92, f1=46, decay=2.2)
     sc.bell(142.4, "D6", 0.07, pan=0.5, decay=4.0)
