@@ -44,18 +44,31 @@ To change any wording, edit the `CUES` list near the top of `from_the_east.py`.
 | `tools/make_land_mask.py` | Rebuilds the coastline file from Natural Earth data. |
 | `out/` | Renders land here. Not kept in git. |
 
+## The finished film
+
+The finished files are in Google Drive, in `Church/Media Production/God's Coming From the East/`:
+
+- `Gods Coming From the East - final cut (HD).mp4`: 1080p, 116 MB, for posting.
+- `Gods Coming From the East - final cut (phone).mp4`: 720p, 23 MB, for messages.
+- `Gods Coming From the East - final cut (master).mp4`: 1080p at the highest quality, 434 MB.
+- `Gods Coming From the East - title picture.jpg`: a still with the title, for a thumbnail.
+
+They were rendered in the cloud on 2026-11-11 from this branch. The sound in these copies is
+1.6 dB quieter than the raw render so its loudest peaks stay clean.
+
 ## Rendering
 
 The full film is rendered in the cloud by the GitHub workflow "Render film (manual)". It never
 runs by itself. Start it from the Actions tab, or change `film/.render-request` and push. The
-finished video, a smaller web copy and a title picture arrive as a download on the run's page.
+finished video, a smaller web copy and a title picture arrive as a download on the run's page
+(about 85 minutes).
 
 On a computer, with Python 3 (numpy and Pillow) and ffmpeg:
 
 ```sh
 python3 film/from_the_east.py --still 31.5              # one frame, quick
 python3 film/from_the_east.py --scale 0.25 --fps 10     # small preview of the whole film
-python3 film/from_the_east.py                           # full film, about an hour of processor time
+python3 film/from_the_east.py                           # full film, about 85 minutes of processor time
 ```
 
 ## Checked and not checked
