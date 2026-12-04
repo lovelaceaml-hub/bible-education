@@ -1,7 +1,5 @@
 # Bible Education
 
-Study and teaching material built from the truth books of the Church of God.
-
 ## Allowed sources (strict)
 
 Only these sources may be used for content, wording, verses or explanations:
@@ -14,8 +12,7 @@ Only these sources may be used for content, wording, verses or explanations:
      (the Markdown is OCR and can misread words)
 2. Official WATV websites (watv.org and its official sub-sites).
 
-Do not use general knowledge, other churches' or commentators' teaching, or other websites.
-If something can't be supported from these sources, leave it out and say so.
+Stick to these sources rather than general knowledge, other churches' or commentators' teaching, or other websites. If something is not supported by these sources, omit it and note that.
 
 ## Quizzes: The Last Plagues and the Seal of God
 
@@ -33,7 +30,7 @@ Spec agreed with Anthony on 2026-10-28:
 - **Output:** Word document (.docx), questions first, answer key on separate pages, fresh layout.
 - **Dates:** for Judah's fall to Babylon, the book prints 586 B.C. (ch. 1 p. 13, ch. 2 p. 18) and
   587 B.C. (ch. 3 p. 19); watv.org's "The History of Israel" uses 586 B.C. Quote each chapter's
-  own date, and never put both in one test.
+  own date, keeping each test consistent to one date.
 - **Workflow (updated 2026-10-28):** draft a *question pool* for every chapter with about
   3× the questions a quiz needs. Anthony goes through each pool, marks `[x] Keep` on the
   questions he wants, and only his picks go into the printable quiz.
