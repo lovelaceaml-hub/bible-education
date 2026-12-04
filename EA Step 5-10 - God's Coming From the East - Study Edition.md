@@ -10,6 +10,30 @@
 
 ---
 
+## Quick outline: key words and short explanations
+
+In lesson order. Verses in **bold** are printed in full in the lesson; the others are cited in passing.
+
+| Part | Key word | Explanation |
+|---|---|---|
+| Intro | **Savior's location** | The Bible foretells exactly where the Savior will appear. Where salvation's final work begins, Jesus comes again. |
+| Mic 5:2 | **Bethlehem** | Micah foretold Jesus would be born in Bethlehem. His first coming fulfilled this prophecy exactly. |
+| Heb 9:28 | **Second appearance** | Christ appears a second time to bring salvation. Final salvation waits for His second coming. |
+| Lk 21:27-28 | **Redemption near** | The Son of Man comes with power and glory. When it happens, our redemption is drawing near. |
+| **Rev 7:1-3** | **Seal, east** | Four winds mean a final disaster striking the whole world. Before it, an angel from the east seals God's people. |
+| **Rev 6:12-13** | **Heavenly signs** | The sixth seal darkens the sun, moon and stars. These signs come right before the sealing begins. |
+| **Mt 24:29-30** | **Son of Man** | Jesus gave the same signs for His second coming. So the Second Coming Jesus carries out the sealing. |
+| **Isa 46:10-13** | **Eagle, east** | God calls a bird of prey from the east. This eagle is a man who brings salvation to Zion. |
+| Ex 19:4 | **Eagles' wings** | God carried Israel out of Egypt on eagles' wings. The eagle pictures God Himself saving His people. |
+| Dt 32:11-12 | **God the eagle** | Like an eagle, God alone led and carried Israel. |
+| **Isa 41:2-4** | **Eastern Savior** | God stirs up a righteous one from the east. The LORD, first and last, says I am he. |
+| **Isa 41:17-18** | **Living water** | God promises rivers and springs for the thirsty. Only God, the source of water, can do this. |
+| Isa 35:4-6 | **God comes** | When God comes, the blind see and lame leap. Water gushes out in the desert at His coming. |
+| Mt 11:2-5 | **Miracles fulfilled** | Isaiah's signs were fulfilled when God came in flesh. |
+| Conclusion | **Korea** | Korea lies east of both Patmos and Israel. There the Passover seal returned through Christ Ahnsahnghong. |
+
+---
+
 ## 1. The Final Work of Salvation Begins From the East
 
 Today, let us study the topic entitled, "God's Coming From the East." The Bible prophesies the location where the Savior will appear. According to the prophecy in Micah from the Old Testament, Jesus was born in Bethlehem when He came the first time (Mic 5:2).
