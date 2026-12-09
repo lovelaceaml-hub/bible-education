@@ -798,7 +798,6 @@ class Globe:
 
     def dir_from_screen(self, cam, x, y):
         """Direction in space seen at a 1080p screen position, for a given camera."""
-        cfg = self.cfg
         tf = math.tan(math.radians(cam.get("fov", 12.0)) / 2.0)
         K = 540.0 / tf
         c = unit_ll(cam["lat"], cam["lon"])
@@ -1224,7 +1223,6 @@ class Waters:
             base[..., k] = lerp(lo[k], hi[k], tone) * light * 0.95
         self.base = base
         # the springs
-        rng = np.random.default_rng(12)
         pts = [(0.70, 0.36, 0.0), (0.30, 0.52, 0.7), (0.86, 0.74, 1.2), (0.52, 0.16, 1.5),
                (0.12, 0.20, 1.9), (0.48, 0.80, 2.2), (0.94, 0.14, 2.5)]
         self.springs = [(fx_ * W, fy_ * H, ts) for fx_, fy_, ts in pts]
@@ -1242,7 +1240,7 @@ class Waters:
 
     def render(self, t):
         cfg = self.cfg
-        W, H, S = cfg.W, cfg.H, cfg.s
+        W, H = cfg.W, cfg.H
         tr = t - self.T0
         level = np.clip(0.155 * (tr - self.arr), 0.0, 0.74)
         depth = level - self.hm
@@ -1377,7 +1375,6 @@ class Film:
 
     # 46 to 70 s ----------------------------------------------------------------
     def scene_sign(self, t):
-        cfg = self.cfg
         dim = float(lerp(0.9, 0.30, ss(54.5, 58.5, t)))
         frame = self.globe.stars * dim
         self.sign.draw(frame, t, self.tc)
@@ -1457,7 +1454,7 @@ class Film:
 
     def scene_korea(self, t):
         cfg = self.cfg
-        W, H, S = cfg.W, cfg.H, cfg.s
+        S = cfg.s
         cam = self.korea_cam(t)
         frame = self.globe.render(cam, self.sun_at(t), t=self.tc, cloud_amt=0.22, night_gain=2.5, star_gain=0.6)
         g = self.globe
