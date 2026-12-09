@@ -2,7 +2,7 @@
 
 ## Current status (2026-12-04)
 
-- **Branch:** `film-from-the-east`
+- **Branch:** `main` (`film-from-the-east`, `study-edition-5-10` and `review/2026-11-03` are fully merged)
 - **State:** Active study, quiz, class recap, and short film repo built strictly from the Church of God truth books and official WATV websites (see [AGENTS.md](../AGENTS.md) for allowed sources and quiz rules).
 - **Recent work:**
   - Step 5 class recaps added (`Class recaps/`: Fig Tree, Oct 29; God's Coming From the East, Nov 5).
@@ -12,4 +12,4 @@
 ## Open items
 
 - Waiting on Anthony's `[x] Keep` picks in the chapter question pools before building printable `.docx` quizzes.
-- Keep `film-from-the-east` synced or merge to `main` when ready.
+- `film-from-the-east` merged into `main` on 2026-12-04 (`b9976b7`). The render workflow still triggers from that branch's `film/.render-request`, or runs by hand from the Actions tab.

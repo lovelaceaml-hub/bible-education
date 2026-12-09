@@ -1,7 +1,7 @@
 # Bible Education
 
 Study and teaching material built from the truth books of the Church of God.
-The rules for sources, quiz format and workflow are in `CLAUDE.md`. Read it first.
+The rules for sources, quiz format and workflow are in `AGENTS.md` (`CLAUDE.md` points to it). Read it first.
 
 ## What is here
 
